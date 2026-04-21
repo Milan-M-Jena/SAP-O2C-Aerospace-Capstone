@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenith AeroSystems — SAP S/4HANA O2C Simulator</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f2d5e;--navy2:#1a3f7a;--blue:#185FA5;--blue-lt:#e6f1fb;
+  --green:#1a6b3a;--green-lt:#e8f5ee;--teal:#0f6e56;
+  --amber:#854F0B;--amber-lt:#faeeda;--red:#A32D2D;--red-lt:#fcebeb;
+  --gray:#f0f4fa;--border:#cdd5e0;--text:#1a1e27;--text2:#4b5563;--text3:#9ca3af;
+  --white:#fff;--shadow:0 2px 12px rgba(15,45,94,0.10)
+}
+body{font-family:Arial,sans-serif;background:#edf1f7;color:var(--text);min-height:100vh}
+.topbar{background:var(--navy);color:#fff;padding:0 32px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.topbar-left{display:flex;align-items:center;gap:16px}
+.topbar-logo{width:34px;height:34px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--navy);letter-spacing:-0.5px}
+.topbar-title{font-size:15px;font-weight:700}
+.topbar-sub{font-size:11px;color:#a0b8d8;margin-top:1px}
+.topbar-right{display:flex;gap:10px;align-items:center}
+.tb-badge{font-size:10px;padding:3px 10px;border-radius:3px;font-weight:600;background:rgba(255,255,255,0.12);color:#c8d8f0;border:1px solid rgba(255,255,255,0.2)}
+.tb-badge.green{background:var(--green);color:#a7f3d0;border-color:transparent}
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.sidebar{width:220px;flex-shrink:0;background:#fff;border-right:1px solid var(--border);padding:20px 0;display:flex;flex-direction:column;gap:4px}
+.sidebar-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;padding:0 20px 8px;font-weight:700}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;border-left:3px solid transparent;transition:all 0.15s;font-size:13px;color:var(--text2)}
+.sidebar-item:hover{background:var(--gray);color:var(--text)}
+.sidebar-item.active{background:var(--blue-lt);color:var(--navy);border-left-color:var(--blue);font-weight:700}
+.sidebar-item.done{color:var(--green)}
+.sidebar-item.done .step-dot{background:var(--green)}
+.sidebar-item.active .step-dot{background:var(--blue)}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background 0.2s}
+.sidebar-tcode{font-family:'Courier New',monospace;font-size:10px;color:var(--text3);margin-left:auto}
+.sidebar-item.active .sidebar-tcode{color:var(--blue)}
+.sidebar-item.done .sidebar-tcode{color:var(--green)}
+.main{flex:1;padding:28px 32px;overflow-y:auto}
+.progress-wrap{margin-bottom:24px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.progress-title{font-size:13px;font-weight:700;color:var(--text2)}
+.progress-pct{font-size:13px;font-weight:700;color:var(--blue);font-family:'Courier New',monospace}
+.progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:3px;transition:width 0.5s ease}
+.sap-card{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:24px}
+.sap-hdr{background:var(--navy);padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.sap-hdr-left h2{font-size:15px;font-weight:700;color:#fff}
+.sap-hdr-left p{font-size:11px;color:#a0b8d8;margin-top:2px}
+.sap-hdr-badge{font-size:10px;padding:3px 10px;border-radius:3px;font-weight:700;background:var(--green);color:#a7f3d0}
+.sap-nav{display:flex;background:#f5f7fb;border-bottom:1px solid var(--border);overflow-x:auto}
+.sap-nav-item{padding:8px 14px;font-size:11px;font-weight:600;color:var(--text2);border-bottom:3px solid transparent;white-space:nowrap;cursor:default;border-right:1px solid var(--border)}
+.sap-nav-item.active{background:#fff;color:var(--navy);border-bottom-color:var(--blue)}
+.sap-nav-item.done{color:var(--green)}
+.sap-body{padding:20px 24px}
+.process-banner{background:var(--blue-lt);border-left:4px solid var(--blue);padding:8px 14px;font-size:12px;color:#0C447C;border-radius:0 6px 6px 0;margin-bottom:20px;font-weight:600}
+.fields-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.sap-field label{display:block;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.sap-field .fval{background:var(--gray);border:1px solid var(--border);border-radius:4px;padding:7px 10px;font-size:13px;font-weight:600;color:var(--text);font-family:'Courier New',monospace;min-height:34px;display:flex;align-items:center}
+.fval.green{color:var(--green);background:var(--green-lt);border-color:#7ee8a2}
+.fval.blue{color:#0C447C;background:var(--blue-lt);border-color:#85B7EB}
+.fval.amber{color:var(--amber);background:var(--amber-lt);border-color:#EF9F27}
+.sap-divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+.acc-entry{display:flex;align-items:center;justify-content:space-between;background:#f0f6ff;border:1px solid #85B7EB;border-radius:6px;padding:10px 16px;margin-bottom:12px}
+.acc-dr{font-size:12px;font-weight:700;color:#0C447C}
+.acc-cr{font-size:12px;font-weight:700;color:var(--teal)}
+.acc-arrow{font-size:18px;color:var(--border)}
+.action-row{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.btn-post{background:var(--navy);color:#fff;border:none;padding:10px 24px;border-radius:5px;font-size:13px;font-weight:700;cursor:pointer;transition:background 0.15s;font-family:Arial,sans-serif}
+.btn-post:hover{background:var(--navy2)}
+.btn-post.success{background:var(--green)}
+.btn-next{background:var(--blue-lt);color:var(--navy);border:1px solid #85B7EB;padding:10px 20px;border-radius:5px;font-size:13px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif}
+.btn-next:hover{background:#d1e8fa}
+.btn-back{background:#fff;color:var(--text2);border:1px solid var(--border);padding:10px 20px;border-radius:5px;font-size:13px;font-weight:600;cursor:pointer;font-family:Arial,sans-serif}
+.btn-back:hover{background:var(--gray)}
+.doc-chip{display:inline-flex;align-items:center;gap:6px;background:var(--green-lt);border:1px solid #7ee8a2;border-radius:4px;padding:4px 10px;font-size:11px;font-weight:700;color:var(--green);font-family:'Courier New',monospace}
+.posted-msg{font-size:12px;color:var(--green);font-weight:700;display:none}
+.posted-msg.show{display:block}
+.right-panel{width:240px;flex-shrink:0;padding:28px 20px 28px 0}
+.order-card{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px}
+.oc-header{background:var(--navy);padding:10px 16px}
+.oc-header p{font-size:12px;font-weight:700;color:#fff}
+.oc-header span{font-size:10px;color:#a0b8d8}
+.oc-body{padding:14px 16px}
+.oc-row{display:flex;justify-content:space-between;padding:5px 0;font-size:12px;border-bottom:1px solid var(--gray)}
+.oc-row:last-child{border-bottom:none}
+.oc-row span:first-child{color:var(--text2)}
+.oc-row span:last-child{font-weight:700;color:var(--text);font-family:'Courier New',monospace;font-size:11px}
+.oc-row span.ok{color:var(--green)}
+.docflow{background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px;box-shadow:var(--shadow)}
+.docflow h4{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px}
+.df-item{display:flex;align-items:center;gap:8px;padding:4px 0}
+.df-dot{width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0}
+.df-dot.filled{background:var(--green)}
+.df-num{font-family:'Courier New',monospace;font-size:11px;font-weight:700;color:var(--text3)}
+.df-num.filled{color:var(--green)}
+.df-arrow{font-size:12px;color:var(--border);padding-left:14px;line-height:1}
+.complete-screen{text-align:center;padding:48px 24px}
+.complete-icon{font-size:52px;color:var(--green);margin-bottom:16px}
+.complete-screen h2{font-size:22px;font-weight:700;color:var(--green);margin-bottom:8px}
+.complete-screen p{font-size:14px;color:var(--text2);margin-bottom:24px}
+.complete-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin-bottom:24px;max-width:440px;margin-left:auto;margin-right:auto}
+.c-stat{background:var(--gray);border-radius:6px;padding:12px}
+.c-stat label{font-size:10px;color:var(--text3);text-transform:uppercase;font-weight:700;display:block;margin-bottom:4px}
+.c-stat span{font-size:13px;font-weight:700;color:var(--text);font-family:'Courier New',monospace}
+.btn-restart{background:var(--navy);color:#fff;border:none;padding:12px 32px;border-radius:5px;font-size:14px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif}
+footer{background:#fff;border-top:1px solid var(--border);padding:10px 32px;font-size:11px;color:var(--text3);display:flex;justify-content:space-between}
+footer strong{color:var(--text2)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">ZA</div>
+    <div>
+      <div class="topbar-title">Zenith AeroSystems Ltd.</div>
+      <div class="topbar-sub">SAP S/4HANA — Order-to-Cash Process Simulator</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="tb-badge">SAP S/4HANA</span>
+    <span class="tb-badge">SD Module</span>
+    <span class="tb-badge green" id="cycle-status">Cycle: In Progress</span>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-label">O2C Process Steps</div>
+    <div class="sidebar-item" id="nav-0" onclick="goTo(0)"><div class="step-dot" id="dot-0"></div><div><div>Customer Inquiry</div><div style="font-size:10px;color:var(--text3)">Step 1</div></div><span class="sidebar-tcode">VA11</span></div>
+    <div class="sidebar-item" id="nav-1" onclick="goTo(1)"><div class="step-dot" id="dot-1"></div><div><div>Quotation</div><div style="font-size:10px;color:var(--text3)">Step 2</div></div><span class="sidebar-tcode">VA21</span></div>
+    <div class="sidebar-item" id="nav-2" onclick="goTo(2)"><div class="step-dot" id="dot-2"></div><div><div>Sales Order</div><div style="font-size:10px;color:var(--text3)">Step 3</div></div><span class="sidebar-tcode">VA01</span></div>
+    <div class="sidebar-item" id="nav-3" onclick="goTo(3)"><div class="step-dot" id="dot-3"></div><div><div>Outbound Delivery</div><div style="font-size:10px;color:var(--text3)">Step 4</div></div><span class="sidebar-tcode">VL01N</span></div>
+    <div class="sidebar-item" id="nav-4" onclick="goTo(4)"><div class="step-dot" id="dot-4"></div><div><div>Post Goods Issue</div><div style="font-size:10px;color:var(--text3)">Step 5</div></div><span class="sidebar-tcode">VL02N</span></div>
+    <div class="sidebar-item" id="nav-5" onclick="goTo(5)"><div class="step-dot" id="dot-5"></div><div><div>Billing / Invoice</div><div style="font-size:10px;color:var(--text3)">Step 6</div></div><span class="sidebar-tcode">VF01</span></div>
+    <div class="sidebar-item" id="nav-6" onclick="goTo(6)"><div class="step-dot" id="dot-6"></div><div><div>Incoming Payment</div><div style="font-size:10px;color:var(--text3)">Step 7</div></div><span class="sidebar-tcode">F-28</span></div>
+  </div>
+
+  <div class="main">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-title">O2C Cycle Progress — SO-90421 · Global Airlines Inc.</span>
+        <span class="progress-pct" id="pct-label">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <div id="screen-area"></div>
+  </div>
+
+  <div class="right-panel">
+    <div class="order-card">
+      <div class="oc-header"><p>Order Master Data</p><span>SO-90421 · Zenith AeroSystems</span></div>
+      <div class="oc-body">
+        <div class="oc-row"><span>Customer</span><span>500129</span></div>
+        <div class="oc-row"><span>Material</span><span>TURB-X90</span></div>
+        <div class="oc-row"><span>Qty</span><span>50 EA</span></div>
+        <div class="oc-row"><span>Batch</span><span>BT-TURB-004</span></div>
+        <div class="oc-row"><span>Heat No.</span><span>HN-2024-09</span></div>
+        <div class="oc-row"><span>Net Value</span><span>$2,352,000</span></div>
+        <div class="oc-row"><span>Total (GST)</span><span>$2,399,040</span></div>
+        <div class="oc-row"><span>Incoterms</span><span>CIF-LAX</span></div>
+        <div class="oc-row"><span>Credit</span><span class="ok">APPROVED</span></div>
+      </div>
+    </div>
+    <div class="docflow">
+      <h4>Document Flow</h4>
+      <div class="df-item"><div class="df-dot" id="df0"></div><span class="df-num" id="dfn0">INQ-2024-0041</span></div>
+      <div class="df-arrow">↓</div>
+      <div class="df-item"><div class="df-dot" id="df1"></div><span class="df-num" id="dfn1">QT-2024-0087</span></div>
+      <div class="df-arrow">↓</div>
+      <div class="df-item"><div class="df-dot" id="df2"></div><span class="df-num" id="dfn2">SO-90421</span></div>
+      <div class="df-arrow">↓</div>
+      <div class="df-item"><div class="df-dot" id="df3"></div><span class="df-num" id="dfn3">DLV-80021</span></div>
+      <div class="df-arrow">↓</div>
+      <div class="df-item"><div class="df-dot" id="df4"></div><span class="df-num" id="dfn4">MAT-49007123</span></div>
+      <div class="df-arrow">↓</div>
+      <div class="df-item"><div class="df-dot" id="df5"></div><span class="df-num" id="dfn5">INV-2024-1103</span></div>
+      <div class="df-arrow">↓</div>
+      <div class="df-item"><div class="df-dot" id="df6"></div><span class="df-num" id="dfn6">CLR-2024-9981</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span><strong>Milan</strong> &nbsp;·&nbsp; Roll No: 23052813 &nbsp;·&nbsp; Batch: 2023–2027 &nbsp;·&nbsp; SAP SD Capstone</span>
+  <span>Zenith AeroSystems Ltd. &nbsp;·&nbsp; O2C Simulator v2.0</span>
+</footer>
+
+<script>
+const SCREENS=[
+  {tcode:"VA11",title:"Create Customer Inquiry",module:"SD Module",nav:"Inquiry VA11",process:"Business Process: Record customer interest, required material, quantity, and delivery expectations.",docKey:0,
+   fields:[["Inquiry Type","AN (Standard Inquiry)",""],["Customer ID","500129",""],["Sales Organisation","1000 — Aerospace Domestic",""],["Distribution Channel","10 (Direct Sales)",""],["Material Code","TURB-X90","blue"],["Description","Titanium Turbine Blade",""],["Required Quantity","50 EA",""],["Requested Delivery","30.11.2024",""]],
+   full:[["Inquiry Number Generated","INQ-2024-0041","green"]],acc:null,doc:"INQ-2024-0041",msg:"Inquiry INQ-2024-0041 saved successfully."},
+  {tcode:"VA21",title:"Create Quotation",module:"SD Module",nav:"Quotation VA21",process:"Business Process: Issue a formal price quotation valid 30 days. Pricing via PR00 Condition Records with bulk scale.",docKey:1,
+   fields:[["Quotation Type","QT",""],["Reference Inquiry","INQ-2024-0041","blue"],["Valid From","01.10.2024",""],["Valid To","31.10.2024 (30 days)","amber"],["Pricing Condition","PR00 — Condition Record",""],["Base Price / EA","$50,000",""],["Bulk Discount (>40 EA)","4.0% — Scale Pricing","green"],["Net Price / EA","$48,000",""]],
+   full:[["Net Order Value","$2,400,000 (50 × $48,000)",""],["Quotation Number","QT-2024-0087","green"]],acc:null,doc:"QT-2024-0087",msg:"Quotation QT-2024-0087 saved and dispatched to customer."},
+  {tcode:"VA01",title:"Create Sales Order",module:"SD & FI",nav:"Sales Order VA01",process:"Business Process: Convert approved quotation to binding sales order. ATP availability and FD32 credit checks auto-triggered.",docKey:2,
+   fields:[["Order Type","OR (Standard Order)",""],["Reference Quotation","QT-2024-0087","blue"],["Sold-to Party","500129 (Global Airlines Inc.)",""],["Ship-to Party","500129-LAX",""],["Material","TURB-X90",""],["Batch / Heat No.","BT-TURB-004 / HN-2024-09","blue"],["ATP Check Result","50 EA Available — CONFIRMED","green"],["Credit Check (FD32)","APPROVED — Limit: $3,000,000","green"]],
+   full:[["Net Value","$2,352,000 (incl. 2% settlement disc.)",""],["Sales Order Number","SO-90421","green"]],acc:null,doc:"SO-90421",msg:"Sales Order SO-90421 created. Document flow initiated."},
+  {tcode:"VL01N",title:"Create Outbound Delivery",module:"SD & MM",nav:"Delivery VL01N",process:"Business Process: Create outbound delivery document. QM Inspection Lot auto-created. Picking list generated for warehouse.",docKey:3,
+   fields:[["Delivery Type","LF (Outbound Delivery)",""],["Reference Sales Order","SO-90421","blue"],["Shipping Point","SP01 — Aerospace Hub",""],["Storage Location","SL01 — Bonded Warehouse",""],["Route","R001 — Air Freight LAX",""],["Planned GI Date","25.11.2024",""],["QM Inspection Lot","IL-2024-0412 (Auto-created)","amber"],["Pick Status","Completed","green"]],
+   full:[["Delivery Number","DLV-80021","green"]],acc:null,doc:"DLV-80021",msg:"Delivery DLV-80021 created. Awaiting QM clearance before PGI."},
+  {tcode:"VL02N",title:"Post Goods Issue (PGI)",module:"SD & MM",nav:"Goods Issue VL02N",process:"Business Process: QM usage decision ACCEPTED. Post Goods Issue — inventory reduced 50 EA. Legal ownership transfers to customer.",docKey:4,
+   fields:[["Reference Delivery","DLV-80021","blue"],["Movement Type","601 (GI for Delivery)",""],["GI Posting Date","25.11.2024",""],["QM Decision","ACCEPTED — IL-2024-0412","green"],["Qty Issued","50 EA (Batch BT-TURB-004)",""],["COGS Amount","$1,200,000",""]],
+   full:[["Material Document","MAT-49007123","green"]],
+   acc:{dr:"Debit: COGS Account 400000 (Dr)",cr:"Credit: Inventory Account 300000 (Cr)"},doc:"MAT-49007123",msg:"Goods Issue posted. Inventory reduced 50 EA. FI document auto-created."},
+  {tcode:"VF01",title:"Create Billing Document",module:"SD & FI",nav:"Billing VF01",process:"Business Process: Generate customer invoice from delivery. FI accounting document auto-posted on save. AR open item created.",docKey:5,
+   fields:[["Billing Type","F2 (Standard Invoice)",""],["Reference Delivery","DLV-80021","blue"],["Billing Date","26.11.2024",""],["Payer","500129 (Global Airlines Inc.)",""],["Payment Terms","ZN30 — Net 30 Days",""],["Net Value","$2,352,000",""],["GST / Tax (2%)","$47,040",""],["Total Invoice Value","$2,399,040","blue"]],
+   full:[["Invoice Number","INV-2024-1103","green"]],
+   acc:{dr:"Debit: Accounts Receivable A/c 130000 (Dr)",cr:"Credit: Sales Revenue A/c 800100 (Cr)"},doc:"INV-2024-1103",msg:"Invoice INV-2024-1103 posted. AR open item $2,399,040 created."},
+  {tcode:"F-28",title:"Post Incoming Payment",module:"FI Module",nav:"Payment F-28",process:"Business Process: Record customer payment. Clear open AR invoice item. O2C cycle fully closed upon successful posting.",docKey:6,
+   fields:[["Document Type","DZ (Customer Payment)",""],["Posting Date","24.12.2024",""],["Bank Account","AXIS-IND-001",""],["Customer Account","500129 (Global Airlines)",""],["Payment Amount","$2,399,040",""],["Reference Invoice","INV-2024-1103","blue"]],
+   full:[["Open AR Balance","$0.00 — CLEARED","green"],["Clearing Document","CLR-2024-9981","green"]],
+   acc:{dr:"Debit: Bank Account 113100 (Dr)",cr:"Credit: Accounts Receivable 130000 (Cr)"},doc:"CLR-2024-9981",msg:"Payment cleared. O2C Cycle COMPLETE. AR balance: $0.00"}
+];
+
+let cur=0;
+const posted=new Array(SCREENS.length).fill(false);
+
+function navHTML(ai){
+  return SCREENS.map((s,i)=>{
+    let c="sap-nav-item";
+    if(i===ai)c+=" active";
+    else if(posted[i])c+=" done";
+    return`<div class="${c}">${s.nav}</div>`;
+  }).join('');
+}
+
+function renderScreen(idx){
+  const s=SCREENS[idx];
+  const ip=posted[idx];
+  let fh='<div class="fields-grid">';
+  s.fields.forEach(f=>{fh+=`<div class="sap-field"><label>${f[0]}</label><div class="fval ${f[2]}">${f[1]}</div></div>`;});
+  fh+='</div>';
+  let flh='<div class="fields-grid">';
+  s.full.forEach(f=>{flh+=`<div class="sap-field"><label>${f[0]}</label><div class="fval ${f[2]}">${f[1]}</div></div>`;});
+  flh+='</div>';
+  let ah='';
+  if(s.acc){ah=`<hr class="sap-divider"><div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Auto-Generated Accounting Entry</div><div class="acc-entry"><span class="acc-dr">${s.acc.dr}</span><span class="acc-arrow">⇄</span><span class="acc-cr">${s.acc.cr}</span></div>`;}
+  const isLast=idx===SCREENS.length-1;
+  const chip=ip?`<span class="doc-chip">&#10003; ${s.doc}</span>`:'';
+  const pmsg=`<span class="posted-msg${ip?' show':''}" id="pmsg">${s.msg}</span>`;
+  const nextB=idx<SCREENS.length-1&&ip?`<button class="btn-next" onclick="goTo(${idx+1})">Next Step &rarr;</button>`:'';
+  const backB=idx>0?`<button class="btn-back" onclick="goTo(${idx-1})">&larr; Back</button>`:'';
+  const bClass=isLast?"btn-post success":"btn-post";
+  const bLabel=isLast?"Finish &amp; Close Cycle":"Post Transaction";
+  document.getElementById('screen-area').innerHTML=`
+  <div class="sap-card">
+    <div class="sap-hdr"><div class="sap-hdr-left"><h2>Zenith AeroSystems Ltd. — SAP S/4HANA</h2><p>Transaction ${s.tcode} — ${s.title}</p></div><div class="sap-hdr-badge">${s.module}</div></div>
+    <div class="sap-nav">${navHTML(idx)}</div>
+    <div class="sap-body">
+      <div class="process-banner">${s.process}</div>
+      ${fh}${flh}${ah}
+      <hr class="sap-divider">
+      <div class="action-row">${backB}<button class="${bClass}" onclick="postTx(${idx})">${bLabel}</button>${nextB}${chip}${pmsg}</div>
+    </div>
+  </div>`;
+}
+
+function postTx(idx){
+  posted[idx]=true;
+  for(let i=0;i<=idx;i++){
+    const d=document.getElementById('df'+i),n=document.getElementById('dfn'+i);
+    if(d)d.classList.add('filled');
+    if(n)n.classList.add('filled');
+  }
+  updateNav();updateProgress();renderScreen(idx);
+  if(idx===SCREENS.length-1)setTimeout(showComplete,800);
+}
+
+function showComplete(){
+  document.getElementById('cycle-status').textContent='Cycle: COMPLETE';
+  document.getElementById('cycle-status').style.background='var(--green)';
+  document.getElementById('screen-area').innerHTML=`
+  <div class="sap-card"><div class="sap-body"><div class="complete-screen">
+    <div class="complete-icon">&#10003;</div>
+    <h2>O2C Cycle Successfully Closed</h2>
+    <p>All 7 transactions posted. Full document chain created. AR balance cleared to $0.00.</p>
+    <div class="complete-grid">
+      <div class="c-stat"><label>Sales Order</label><span>SO-90421</span></div>
+      <div class="c-stat"><label>Invoice No.</label><span>INV-2024-1103</span></div>
+      <div class="c-stat"><label>Total Revenue</label><span>$2,399,040</span></div>
+      <div class="c-stat"><label>Clearing Doc.</label><span>CLR-2024-9981</span></div>
+      <div class="c-stat"><label>Customer</label><span>Global Airlines</span></div>
+      <div class="c-stat"><label>Material</label><span>TURB-X90</span></div>
+    </div>
+    <button class="btn-restart" onclick="restart()">Restart Simulation</button>
+  </div></div></div>`;
+}
+
+function goTo(idx){cur=idx;updateNav();renderScreen(idx);}
+
+function updateNav(){
+  SCREENS.forEach((_,i)=>{
+    const el=document.getElementById('nav-'+i);
+    el.classList.remove('active','done');
+    if(i===cur)el.classList.add('active');
+    else if(posted[i])el.classList.add('done');
+  });
+}
+
+function updateProgress(){
+  const done=posted.filter(Boolean).length;
+  const pct=Math.round((done/SCREENS.length)*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('pct-label').textContent=pct+'%';
+}
+
+function restart(){
+  posted.fill(false);cur=0;
+  document.getElementById('cycle-status').textContent='Cycle: In Progress';
+  document.getElementById('cycle-status').style.background='';
+  for(let i=0;i<SCREENS.length;i++){
+    const d=document.getElementById('df'+i),n=document.getElementById('dfn'+i);
+    if(d)d.classList.remove('filled');
+    if(n)n.classList.remove('filled');
+  }
+  updateNav();updateProgress();renderScreen(0);
+}
+
+renderScreen(0);updateNav();
+</script>
+</body>
+</html>

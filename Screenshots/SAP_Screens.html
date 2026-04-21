@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zenith AeroSystems — SAP Screen Simulations</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f6fa; padding: 30px; margin: 0; }
+  h2 { text-align: center; color: #0f2d5e; font-size: 16px; margin-bottom: 24px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 960px; margin: 0 auto; }
+  .screen-wrap { }
+  .screen { background: #fff; border: 1px solid #cdd5e0; border-radius: 8px; overflow: hidden; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .header { background: #0f2d5e; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; }
+  .h-title { color: #fff; font-weight: 600; font-size: 13px; }
+  .h-sub { color: #a0b8d8; font-size: 10px; margin-top: 2px; }
+  .h-badge { background: #1a6b3a; color: #7ee8a2; font-size: 9px; padding: 2px 7px; border-radius: 3px; }
+  .nav { display: flex; border-bottom: 1px solid #dde3ec; background: #f0f4fa; overflow: hidden; }
+  .nav span { padding: 5px 9px; font-size: 9px; color: #6b7484; border-right: 1px solid #dde3ec; white-space: nowrap; }
+  .nav span.active { background: #0f2d5e; color: #fff; font-weight: 600; }
+  .body { padding: 12px 14px; }
+  .proc { background: #e8f0fb; border-left: 3px solid #185FA5; padding: 5px 10px; font-size: 10px; color: #0C447C; margin-bottom: 10px; border-radius: 0 4px 4px 0; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .field label { display: block; font-size: 9px; color: #6b7484; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .field .val { background: #f5f7fa; border: 1px solid #cdd5e0; border-radius: 3px; padding: 4px 7px; font-size: 11px; color: #1a1e27; font-weight: 500; }
+  .field .val.green { color: #1a6b3a; background: #e8f5ee; border-color: #7ee8a2; }
+  .field .val.blue { color: #0C447C; background: #e6f1fb; border-color: #85B7EB; }
+  .full { margin-bottom: 8px; }
+  hr { border: none; border-top: 1px solid #e5e9f0; margin: 8px 0; }
+  .entry { display: flex; justify-content: space-between; background: #f0f6ff; border: 1px solid #85B7EB; border-radius: 3px; padding: 4px 9px; margin-bottom: 6px; font-size: 10px; }
+  .entry span:first-child { color: #0C447C; font-weight: 600; }
+  .entry span:last-child { color: #185FA5; }
+  .btn { display: inline-block; background: #0f2d5e; color: #fff; font-size: 10px; padding: 5px 12px; border-radius: 3px; margin-top: 4px; font-weight: 600; }
+  .btn.green { background: #1a6b3a; }
+  .caption { text-align: center; font-size: 11px; color: #6b7484; padding: 7px 0 2px; font-style: italic; }
+</style>
+</head>
+<body>
+<h2>Zenith AeroSystems Ltd. — SAP S/4HANA O2C Transaction Screen Simulations</h2>
+<div class="grid">
+
+  <div class="screen-wrap">
+    <div class="screen">
+      <div class="header"><div><div class="h-title">Zenith AeroSystems — SAP S/4HANA</div><div class="h-sub">Transaction VA11 — Create Inquiry</div></div><div class="h-badge">SD &amp; MM</div></div>
+      <div class="nav">
+        <span class="active">Inquiry VA11</span><span>Sales Order VA01</span><span>Delivery VL01N</span><span>Goods Issue VL02N</span><span>Billing VF01</span><span>Payment F-28</span>
+      </div>
+      <div class="body">
+        <div class="proc">Business Process: Record customer interest and product requirements.</div>
+        <div class="row"><div class="field"><label>Customer ID</label><div class="val">500129</div></div><div class="field"><label>Material</label><div class="val">TURB-X90</div></div></div>
+        <div class="row"><div class="field"><label>Quantity</label><div class="val">50 EA</div></div><div class="field"><label>Req. Delivery</label><div class="val">30.11.2024</div></div></div>
+        <div class="full"><div class="field"><label>Sales Organisation</label><div class="val">1000 — Aerospace Domestic</div></div></div>
+        <div class="btn">Post Transaction</div>
+      </div>
+    </div>
+    <div class="caption">Fig 3: Inquiry_VA11</div>
+  </div>
+
+  <div class="screen-wrap">
+    <div class="screen">
+      <div class="header"><div><div class="h-title">Zenith AeroSystems — SAP S/4HANA</div><div class="h-sub">Transaction VA01 — Create Sales Order</div></div><div class="h-badge">SD &amp; FI</div></div>
+      <div class="nav">
+        <span>Inquiry VA11</span><span class="active">Sales Order VA01</span><span>Delivery VL01N</span><span>Goods Issue VL02N</span><span>Billing VF01</span><span>Payment F-28</span>
+      </div>
+      <div class="body">
+        <div class="proc">Business Process: Create formal sales contract and validate credit limit.</div>
+        <div class="row"><div class="field"><label>Order Type</label><div class="val">OR</div></div><div class="field"><label>Net Value</label><div class="val">$2,352,000</div></div></div>
+        <div class="row"><div class="field"><label>Batch No.</label><div class="val">BT-TURB-004</div></div><div class="field"><label>Heat Number</label><div class="val blue">HN-2024-09</div></div></div>
+        <div class="full"><div class="field"><label>Credit &amp; ATP Check</label><div class="val green">APPROVED — Limit: $3,000,000</div></div></div>
+        <div class="btn">Post Transaction</div>
+      </div>
+    </div>
+    <div class="caption">Fig 4: SalesOrder_VA01</div>
+  </div>
+
+  <div class="screen-wrap">
+    <div class="screen">
+      <div class="header"><div><div class="h-title">Zenith AeroSystems — SAP S/4HANA</div><div class="h-sub">Transaction VL01N — Outbound Delivery</div></div><div class="h-badge">SD &amp; MM</div></div>
+      <div class="nav">
+        <span>Inquiry VA11</span><span>Sales Order VA01</span><span class="active">Delivery VL01N</span><span>Goods Issue VL02N</span><span>Billing VF01</span><span>Payment F-28</span>
+      </div>
+      <div class="body">
+        <div class="proc">Business Process: Define shipping point, route, and trigger QM inspection lot.</div>
+        <div class="row"><div class="field"><label>Shipping Point</label><div class="val">SP01</div></div><div class="field"><label>Storage Location</label><div class="val">SL01</div></div></div>
+        <div class="row"><div class="field"><label>Route</label><div class="val">R001 — Air LAX</div></div><div class="field"><label>QM Insp. Lot</label><div class="val blue">IL-2024-0412</div></div></div>
+        <div class="full"><div class="field"><label>Pick Status</label><div class="val green">Completed</div></div></div>
+        <div class="btn">Post Transaction</div>
+      </div>
+    </div>
+    <div class="caption">Fig 5: Delivery_VL01N</div>
+  </div>
+
+  <div class="screen-wrap">
+    <div class="screen">
+      <div class="header"><div><div class="h-title">Zenith AeroSystems — SAP S/4HANA</div><div class="h-sub">Transaction VL02N — Post Goods Issue</div></div><div class="h-badge">SD &amp; MM</div></div>
+      <div class="nav">
+        <span>Inquiry VA11</span><span>Sales Order VA01</span><span>Delivery VL01N</span><span class="active">Goods Issue VL02N</span><span>Billing VF01</span><span>Payment F-28</span>
+      </div>
+      <div class="body">
+        <div class="proc">Business Process: Post Goods Issue to reduce stock and transfer ownership.</div>
+        <div class="row"><div class="field"><label>Mvt. Type</label><div class="val">601</div></div><div class="field"><label>Material Doc.</label><div class="val">49007123</div></div></div>
+        <div class="full"><div class="field"><label>COGS Amount</label><div class="val">$1,200,000</div></div></div>
+        <hr>
+        <div class="entry"><span>Debit: COGS A/c (Dr)</span><span>Credit: Inventory A/c (Cr)</span></div>
+        <div class="btn">Post Transaction</div>
+      </div>
+    </div>
+    <div class="caption">Fig 6: GoodsIssue_VL02N</div>
+  </div>
+
+  <div class="screen-wrap">
+    <div class="screen">
+      <div class="header"><div><div class="h-title">Zenith AeroSystems — SAP S/4HANA</div><div class="h-sub">Transaction VF01 — Create Billing Document</div></div><div class="h-badge">SD &amp; FI</div></div>
+      <div class="nav">
+        <span>Inquiry VA11</span><span>Sales Order VA01</span><span>Delivery VL01N</span><span>Goods Issue VL02N</span><span class="active">Billing VF01</span><span>Payment F-28</span>
+      </div>
+      <div class="body">
+        <div class="proc">Business Process: Generate customer invoice and auto-post revenue entry.</div>
+        <div class="row"><div class="field"><label>Tax (GST)</label><div class="val">$47,040</div></div><div class="field"><label>Total Due</label><div class="val">$2,399,040</div></div></div>
+        <div class="full"><div class="field"><label>Payment Terms</label><div class="val">Net 30</div></div></div>
+        <hr>
+        <div class="entry"><span>Debit: Accounts Receivable (Dr)</span><span>Credit: Sales Revenue (Cr)</span></div>
+        <div class="btn">Post Transaction</div>
+      </div>
+    </div>
+    <div class="caption">Fig 7: Billing_VF01</div>
+  </div>
+
+  <div class="screen-wrap">
+    <div class="screen">
+      <div class="header"><div><div class="h-title">Zenith AeroSystems — SAP S/4HANA</div><div class="h-sub">Transaction F-28 — Incoming Payment</div></div><div class="h-badge">FI</div></div>
+      <div class="nav">
+        <span>Inquiry VA11</span><span>Sales Order VA01</span><span>Delivery VL01N</span><span>Goods Issue VL02N</span><span>Billing VF01</span><span class="active">Payment F-28</span>
+      </div>
+      <div class="body">
+        <div class="proc">Business Process: Clear open invoice with incoming bank payment.</div>
+        <div class="row"><div class="field"><label>Bank</label><div class="val">AXIS-IND</div></div><div class="field"><label>Amount</label><div class="val">$2,399,040</div></div></div>
+        <div class="full"><div class="field"><label>Balance</label><div class="val green">$0.00 — Cleared</div></div></div>
+        <hr>
+        <div class="entry"><span>Debit: Bank A/c (Dr)</span><span>Credit: Accounts Receivable (Cr)</span></div>
+        <div class="btn green">Finish &amp; Close Cycle</div>
+      </div>
+    </div>
+    <div class="caption">Fig 8: Payment_F28</div>
+  </div>
+
+</div>
+</body>
+</html>
