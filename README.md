@@ -136,15 +136,15 @@ Customer Inquiry        →   Quotation (VA21)     →   Sales Order (VA01)
 
 ![Delivery](Screenshots/VL01N_Delivery.png)
 
-### 3. Issue related to Goods (VL02N)
+### 4. Issue related to Goods (VL02N)
 
 ![GoodsIssue](Screenshots/VL02N_GoodsIssue.png)
 
-### 3. Billing & Invoicing (VF01)
+### 5. Billing & Invoicing (VF01)
 
 ![Billing](Screenshots/VF01_Billing.png)
 
-### 4. Incoming Payment & Clearing (F-28)
+### 6. Incoming Payment & Clearing (F-28)
 
 ![Payment](Screenshots/F28_Payment.png)
 
