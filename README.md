@@ -95,20 +95,20 @@ SAP-O2C-Aerospace-Capstone/
 ```
 Customer Inquiry        →   Quotation (VA21)     →   Sales Order (VA01)
       [VA11]                                              ↓
-                                               ATP Check + Credit Check (FD32)
+                                                ATP Check + Credit Check (FD32)
                                                           ↓
-                                            Outbound Delivery (VL01N)
+                                                 Outbound Delivery (VL01N)
                                                           ↓
-                                             QM Inspection Gate ⚠️
+                                                  QM Inspection Gate ⚠️
                                                           ↓
-                                            Post Goods Issue (VL02N)
-                                          COGS Dr $1.2M / Inventory Cr
+                                                 Post Goods Issue (VL02N)
+                                               COGS Dr $1.2M / Inventory Cr
                                                           ↓
-                                            Billing / Invoice (VF01)
-                                            AR Dr $2.4M / Revenue Cr
+                                                Billing / Invoice (VF01)
+                                                AR Dr $2.4M / Revenue Cr
                                                           ↓
-                                         Incoming Payment (F-28) ✅
-                                              AR Balance = $0.00
+                                                Incoming Payment (F-28) ✅
+                                                   AR Balance = $0.00
 ```
 
 ---
